@@ -11,7 +11,7 @@ Last updated: 2026-11-28
 - Streamlit, pytest, and python-evtx were not installed at initial inspection. pandas was present but is not used by the project.
 - Follow-up VirtualBox GUI/config inspection found three guests: `SRV1` (Windows Server 2022 Standard Evaluation, 4 GB RAM, 2 CPUs, current Snapshot 1), `client` (Windows 10 64-bit, 4 GB RAM, 2 CPUs), and Kali. Server and client adapters are both enabled on Internal Network `LabNet`.
 - SRV1 is `Server1`, guest IP `192.168.10.10`, and booted from its existing snapshot disk. The client VM booted to the Windows 10 screen. Both VMs are currently running.
-- Initial inspection showed Active Directory Domain Services and DNS Server unchecked. After the user's approval, both roles installed successfully and SRV1 was promoted to the `hcllab.test` domain. Server Manager now shows the domain and an online AD DS server. The client is signed in locally; its Windows status shows an unidentified network with no Internet, and it is not yet joined to the domain.
+- Initial inspection showed Active Directory Domain Services and DNS Server unchecked. After the user's approval, both roles installed successfully and SRV1 was promoted to the `hcllab.test` domain. Server Manager now shows the domain and an online AD DS server. The client is signed in locally but still reports `WORKGROUP`; a join attempt returned “domain controller could not be contacted.” DNS resolution to SRV1 is being checked before retrying.
 - Event Viewer opened on SRV1 and showed about 1,450 Security records. Event ID filtering could not be entered through the nested VM console. No log export has been captured.
 - Actual screenshots `02_server_manager_actual.jpg`, `03_server_ad_ds_actual.jpg`, `04_server_domain_membership_actual.jpg`, and `05_client_desktop_actual.jpg` capture real VM screens. VM disks, snapshot, and network adapters were not changed.
 
@@ -29,7 +29,7 @@ Last updated: 2026-11-28
 - [ ] Live Streamlit browser/runtime validation (smoke harness did not complete in this environment).
 - [x] AD DS and DNS roles installed successfully on SRV1 after user confirmation.
 - [x] Promote SRV1 to a domain controller for `hcllab.test`; verified in Server Manager.
-- [ ] Configure client static IPv4/DNS to use SRV1, join `hcllab.test`, and verify network/domain membership.
+- [ ] Verify client IPv4/DNS resolution to SRV1, join `hcllab.test`, and verify network/domain membership. First join attempt failed to locate a domain controller; troubleshooting is in progress.
 - [ ] Actual Windows Security log export and analyzer validation.
 - [x] Four actual VM screenshots captured (Server Manager, AD DS role view, domain membership, client desktop); event and dashboard evidence remains to be collected.
 - [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip`.

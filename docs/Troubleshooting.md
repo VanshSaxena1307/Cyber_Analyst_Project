@@ -7,4 +7,4 @@
 - **No 4740/4771:** these events typically require domain authentication and relevant audit policy. Standalone local auth may only show 4624/4625.
 - **EVTX unsupported:** install requirements.txt in the active environment; alternatively export CSV with the supplied script.
 - **PowerShell script policy:** inspect scripts first; execute from the repository in a suitable PowerShell session. Do not bypass organizational policy.
-- **Domain join fails:** verify isolated adapter subnet, server static IP, client DNS pointing to the DC, clock synchronization, and domain DNS records.
+- **Domain join says a domain controller cannot be contacted:** verify both VMs use the same isolated network and subnet, and set client DNS to the DC's IP (`192.168.10.10`). From the client run `nslookup hcllab.test 192.168.10.10`; it should return the DC address. If it times out or cannot find the domain, check that the DNS Server service is running and the `hcllab.test` forward lookup zone exists on SRV1. Also verify the client and server clocks are close.
