@@ -7,6 +7,8 @@ Four actual screenshots are captured:
 - [04_server_domain_membership_actual.jpg](../screenshots/04_server_domain_membership_actual.jpg): Local Server page listing `hcllab.test`.
 - [05_client_desktop_actual.jpg](../screenshots/05_client_desktop_actual.jpg): signed-in Windows client desktop.
 
+An owner-supplied dashboard demonstration capture is also included at [01_dashboard_upload_verified.png](../screenshots/01_dashboard_upload_verified.png). It shows a simulated training CSV and is not Windows VM evidence. The PDF enlarges this dashboard capture and adds close-up crops for readability.
+
 These images show real VM screens; they do not yet evidence a client domain join or analyzed Windows authentication events. Additional real screenshots remain to be captured after lab validation. Save them under `screenshots/`:
 
 | Filename | Capture | Requirement evidenced |

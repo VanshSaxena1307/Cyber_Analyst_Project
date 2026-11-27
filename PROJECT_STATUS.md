@@ -33,6 +33,8 @@ Last updated: 2026-11-28
 - [ ] Actual Windows Security log export and analyzer validation.
 - [x] Four actual VM screenshots captured (Server Manager, AD DS role view, domain membership, client desktop); event and dashboard evidence remains to be collected.
 - [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip`.
+- [x] Dedicated illustrated project report PDF created at `output/pdf/Authentication-Failure-and-Account-Lockout-Event-Analysis_Project_Report.pdf`; includes feature guide, sample comparison, test record, dashboard close-ups, and enlarged VM screenshots.
+- [x] PDF rendered and visually checked (14 A4 pages, including landscape screenshot spreads); embedded text extraction verified.
 - [x] Project committed locally as `1f99d94` (`Build authentication event analysis project`). No push was attempted.
 
 ## Safety and blockers

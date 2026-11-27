@@ -36,6 +36,10 @@ Read [the installation guide](docs/Installation_Guide.md) and [the lab architect
 - [Screenshot evidence](docs/Screenshot_Evidence.md)
 - [Progress tracker](PROJECT_STATUS.md)
 
+## Submission PDF
+
+The complete illustrated project report is available at `output/pdf/Authentication-Failure-and-Account-Lockout-Event-Analysis_Project_Report.pdf`. Rebuild it with `python scripts/build_project_pdf.py` (ReportLab and Pillow are required). It documents the application's capabilities, upload scenarios, verification results, lab status, dashboard close-ups, and genuine VM screenshots. It clearly identifies simulated data and the unfinished client join/real-log validation.
+
 ## Input formats
 
 - CSV exported with `scripts/export_security_logs.ps1` (Windows Event XML is included per row)
