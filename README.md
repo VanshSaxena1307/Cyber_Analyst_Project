@@ -24,7 +24,7 @@ python -m app.analyzer data/sample/auth_events.json --out reports
 
 ## Windows lab
 
-Read [the installation guide](docs/Installation_Guide.md) and [the lab architecture](docs/Architecture.md) first. The scripts inspect and support a small, isolated VirtualBox lab. Inspection found `SRV1` (Windows Server 2022) and a Windows 10 client on the internal network `LabNet`; the server is `Server1` at `192.168.10.10`. AD DS and DNS are not installed yet. No guest disks, snapshots, or network settings have been changed. See [project status](PROJECT_STATUS.md) for remaining lab work.
+Read [the installation guide](docs/Installation_Guide.md) and [the lab architecture](docs/Architecture.md) first. The scripts inspect and support a small, isolated VirtualBox lab. Inspection found `SRV1` (Windows Server 2022) and a Windows 10 client on the internal network `LabNet`; the server is `Server1` at `192.168.10.10`. AD DS and DNS roles are installed; domain controller promotion is in progress. No guest disks, snapshots, or network adapters have been changed. See [project status](PROJECT_STATUS.md) for remaining lab work.
 
 ## Documentation
 
