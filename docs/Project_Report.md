@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This project implements a small SOC investigation workflow for Windows authentication telemetry. It accepts exported Security events, normalizes relevant event IDs, detects repeated authentication failures and account lockouts using configurable rules, and presents counts, timelines, alerts, and downloadable reports. The bundled datasets are explicitly simulated for reproducible development and are not evidence from a Windows VM. Inspection confirmed the existing isolated VirtualBox guests and Windows Security records in SRV1. AD DS and DNS roles are installed; promotion and actual log analysis remain pending. See [project status](../PROJECT_STATUS.md) for the exact validation boundary.
+This project implements a small SOC investigation workflow for Windows authentication telemetry. It accepts exported Security events, normalizes relevant event IDs, detects repeated authentication failures and account lockouts using configurable rules, and presents counts, timelines, alerts, and downloadable reports. The bundled datasets are explicitly simulated for reproducible development and are not evidence from a Windows VM. Inspection confirmed the existing isolated VirtualBox guests and Windows Security records in SRV1. AD DS and DNS are installed and SRV1 is promoted to `hcllab.test`; the Windows client is not yet joined, and no actual log export has yet been analyzed. See [project status](../PROJECT_STATUS.md) for the exact validation boundary.
 
 ## 1. Introduction
 
@@ -49,7 +49,7 @@ Windows Server/Client Security logs are exported as CSV with original XML or sav
 
 ## 8. Virtual lab setup
 
-The observed topology is an isolated VirtualBox Internal Network named `LabNet`, connecting existing `SRV1` (Windows Server 2022 Standard Evaluation) and `client` (Windows 10 64-bit). Both guests have 4 GB RAM and 2 CPUs; SRV1 has a current Snapshot 1. SRV1 boots as `Server1` with guest IP `192.168.10.10`. AD DS and DNS roles were installed after user approval. Promotion to a new `hcllab.test` forest awaits direct user entry of a DSRM password in the VM. The client reached the Windows screen but awaits a manual sign-in. Guest disks, snapshot, and network settings were not changed; see [Installation Guide](Installation_Guide.md).
+The observed topology is an isolated VirtualBox Internal Network named `LabNet`, connecting existing `SRV1` (Windows Server 2022 Standard Evaluation) and `client` (Windows 10 64-bit). Both guests have 4 GB RAM and 2 CPUs; SRV1 has a current Snapshot 1. SRV1 boots as `Server1` with guest IP `192.168.10.10`. AD DS and DNS roles were installed after user approval, and promotion to the `hcllab.test` forest succeeded. The client is signed in locally but reports an unidentified network and is not joined to the domain. Guest disks, snapshot, and network adapters were not changed; see [Installation Guide](Installation_Guide.md).
 
 ## 9. Implementation
 
@@ -69,11 +69,11 @@ Automated unit tests are included for event parsing, event ID filtering, missing
 
 ## 11. Screenshots and evidence
 
-One real screenshot, `screenshots/02_server_manager_actual.jpg`, shows the running SRV1 Server Manager screen. It is not evidence of AD DS or authentication-event detection. Other VM and dashboard evidence is still pending. The exact capture list and instructions are in [Screenshot Evidence](Screenshot_Evidence.md).
+Real screenshots show SRV1 Server Manager, the AD DS role server list, SRV1's `hcllab.test` domain membership, and the signed-in Windows client desktop. They do not yet evidence client domain join or analysis of actual authentication events. The capture list is in [Screenshot Evidence](Screenshot_Evidence.md).
 
 ## 12. Limitations
 
-Audit policy and event versions affect fields; source address can be missing. The sample is simulated. Actual authentication events are not exported, promotion to the `hcllab.test` forest is pending, and the Windows client has not been signed in or joined to a domain. Rule thresholds need adaptation to local usage. HTML is a summary, not a full forensic chain of custody. Protect exported authentication telemetry.
+Audit policy and event versions affect fields; source address can be missing. The sample is simulated. Actual authentication events are not exported, and the Windows client has not joined the `hcllab.test` domain. Rule thresholds need adaptation to local usage. HTML is a summary, not a full forensic chain of custody. Protect exported authentication telemetry.
 
 ## 13. Future scope
 

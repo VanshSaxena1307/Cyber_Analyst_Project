@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-11-27
+Last updated: 2026-11-28
 
 ## Environment inspection
 
@@ -11,9 +11,9 @@ Last updated: 2026-11-27
 - Streamlit, pytest, and python-evtx were not installed at initial inspection. pandas was present but is not used by the project.
 - Follow-up VirtualBox GUI/config inspection found three guests: `SRV1` (Windows Server 2022 Standard Evaluation, 4 GB RAM, 2 CPUs, current Snapshot 1), `client` (Windows 10 64-bit, 4 GB RAM, 2 CPUs), and Kali. Server and client adapters are both enabled on Internal Network `LabNet`.
 - SRV1 is `Server1`, guest IP `192.168.10.10`, and booted from its existing snapshot disk. The client VM booted to the Windows 10 screen. Both VMs are currently running.
-- Initial inspection showed Active Directory Domain Services and DNS Server unchecked. After the user's approval, both roles installed successfully on SRV1. The AD DS promotion wizard is open and waiting for the user to enter the forest name `hcllab.test` and a DSRM password directly in the guest. The client still needs a manual Windows sign-in; no credentials were entered.
+- Initial inspection showed Active Directory Domain Services and DNS Server unchecked. After the user's approval, both roles installed successfully and SRV1 was promoted to the `hcllab.test` domain. Server Manager now shows the domain and an online AD DS server. The client is signed in locally; its Windows status shows an unidentified network with no Internet, and it is not yet joined to the domain.
 - Event Viewer opened on SRV1 and showed about 1,450 Security records. Event ID filtering could not be entered through the nested VM console. No log export has been captured.
-- Actual screenshot `screenshots/02_server_manager_actual.jpg` captures the running SRV1 Server Manager screen. No guest settings, disks, snapshots, roles, or network adapters have been changed.
+- Actual screenshots `02_server_manager_actual.jpg`, `03_server_ad_ds_actual.jpg`, `04_server_domain_membership_actual.jpg`, and `05_client_desktop_actual.jpg` capture real VM screens. VM disks, snapshot, and network adapters were not changed.
 
 ## Deliverables
 
@@ -28,13 +28,13 @@ Last updated: 2026-11-27
 - [x] Python compile check passed (`python -m compileall -q app tests`).
 - [ ] Live Streamlit browser/runtime validation (smoke harness did not complete in this environment).
 - [x] AD DS and DNS roles installed successfully on SRV1 after user confirmation.
-- [ ] Promote SRV1 to a domain controller; user must enter the DSRM password in the guest. The domain name is planned as `hcllab.test`.
-- [ ] Manual sign-in to the Windows client and domain join/network validation.
+- [x] Promote SRV1 to a domain controller for `hcllab.test`; verified in Server Manager.
+- [ ] Configure client static IPv4/DNS to use SRV1, join `hcllab.test`, and verify network/domain membership.
 - [ ] Actual Windows Security log export and analyzer validation.
-- [x] Initial actual screenshot captured; further event, client, and dashboard evidence remains to be collected.
+- [x] Four actual VM screenshots captured (Server Manager, AD DS role view, domain membership, client desktop); event and dashboard evidence remains to be collected.
 - [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip`.
 - [x] Project committed locally as `1f99d94` (`Build authentication event analysis project`). No push was attempted.
 
 ## Safety and blockers
 
-No VM disks, existing snapshot, or network adapters were changed. AD DS and DNS roles were installed on SRV1 with the user's action-time approval. Domain controller promotion awaits the user entering the DSRM password in the VM; client sign-in also remains manual. The guests are powered on.
+No VM disks, existing snapshot, or network adapters were changed. AD DS and DNS roles were installed with the user's action-time approval, and promotion to `hcllab.test` succeeded. The client is signed in locally but needs administrator-led static DNS/network configuration and a domain join. The guests are powered on.
