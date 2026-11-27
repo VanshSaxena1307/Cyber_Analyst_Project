@@ -31,3 +31,7 @@ The configuration scripts are intentionally cautious and mostly read-only. They 
 ## Collection
 
 Run `scripts/export_security_logs.ps1 -Since (Get-Date).AddHours(-2) -OutputPath .\data\raw\auth.csv` in elevated PowerShell on the relevant Windows machine. This exports the original event XML as a CSV column so the parser can extract named EventData fields. Treat exports as sensitive; the raw directory is git-ignored. Export EVTX through Event Viewer **Save All Events As** when preserving original evidence.
+
+## Current VM state and remaining client join
+
+SRV1 is the domain controller/DNS server for `hcllab.test` at `192.168.10.10`; both VMs are on the isolated `LabNet`. The Windows client is signed in locally and currently shows **Unidentified network / No Internet**. On the client, open **Settings → Network & Internet → Ethernet → Change adapter options**, right-click **Ethernet → Properties → Internet Protocol Version 4 (TCP/IPv4) → Properties**. Match the server's subnet mask (the typical lab setting is `255.255.255.0`); set an unused client address such as `192.168.10.20`, leave gateway blank, and set preferred DNS to `192.168.10.10`. Do not change the server IP. Confirm DNS resolves `hcllab.test`, then open **Settings → System → About → Domain or workgroup → Change**, select **Domain**, enter `hcllab.test`, and supply authorized domain administrator credentials directly in the Windows prompt. Restart the client. Never put passwords in chat or this repository.
