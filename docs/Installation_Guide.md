@@ -1,0 +1,33 @@
+# Installation and lab setup
+
+## Application prerequisites
+
+Windows 10/11 or Server with Python 3.10+ and network access for initial package installation. From the repository root:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pytest
+streamlit run app/dashboard.py
+```
+
+Alternatively run `scripts/run_project.ps1`. For offline analysis use `python -m app.analyzer path\to\export.csv --out reports`.
+
+## Safe VM configuration checklist
+
+1. Run `scripts/environment_check.ps1` and record the Windows editions, VM names, states, adapter modes, and current domain without recording secrets. In this session VBoxManage returned `E_ACCESSDENIED`; Security log access was denied.
+2. Open VirtualBox Manager and inspect each VM's **Settings → Network** and **System**. Record existing settings before changes. Do not delete snapshots or disks.
+3. For isolation, power off guests cleanly, then attach one adapter per guest to the same **Internal Network**, with the same network name. Keep host networking disconnected from that segment. Keep a second NAT adapter only if required for package updates, and disconnect it during the exercise.
+4. Assign a static server IPv4 address and client address in the same private subnet. If using AD DS, point client DNS to the server's static address. Confirm `ping` where firewall rules permit and `Resolve-DnsName` for the domain.
+5. Confirm whether the Server edition supports AD DS. If yes and a domain is appropriate, install the AD DS role and promote through Server Manager with a lab-only DNS domain (for example `hcllab.test`). This is an administrator-controlled change and needs a planned reboot; the provided script does not promote automatically.
+6. Create one disposable standard domain test user in AD Users and Computers; use a long random lab-only password, do not save it to this repository. Configure a modest lockout policy (for example threshold 5, duration 15 minutes, reset counter 15 minutes) through Group Policy. Never use your personal or real domain account.
+7. Join the client interactively through **Settings → System → About → Domain or workgroup → Change**, authenticate with a delegated lab admin, reboot, and verify with `whoami /upn` and `nltest /dsgetdc:hcllab.test`.
+8. On the server, enable relevant Audit Logon, Credential Validation, and Kerberos Authentication subcategories through Local Security Policy / Group Policy. Export a short time range with `scripts/export_security_logs.ps1` from elevated PowerShell on the event source.
+9. Execute only a few intentionally incorrect attempts against the disposable account. A lockout occurs only after the configured threshold. Unlock via Active Directory Users and Computers, then create one authorized successful logon. Export and analyze the log.
+
+The configuration scripts are intentionally cautious and mostly read-only. They do not assign IPs, alter VM adapters, create passwords/users, promote a domain controller, or join a domain unattended. These operations depend on actual guest edition, topology, and admin credentials, unavailable to this host session.
+
+## Collection
+
+Run `scripts/export_security_logs.ps1 -Since (Get-Date).AddHours(-2) -OutputPath .\data\raw\auth.csv` in elevated PowerShell on the relevant Windows machine. This exports the original event XML as a CSV column so the parser can extract named EventData fields. Treat exports as sensitive; the raw directory is git-ignored. Export EVTX through Event Viewer **Save All Events As** when preserving original evidence.

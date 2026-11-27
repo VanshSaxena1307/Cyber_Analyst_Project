@@ -1,0 +1,13 @@
+{
+  "dataset_label": "SIMULATED TRAINING DATA — not collected from Windows",
+  "events": [
+    {"event_id":4624,"timestamp":"2026-10-05T09:00:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED successful network logon"},
+    {"event_id":4625,"timestamp":"2026-10-05T09:02:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED bad password"},
+    {"event_id":4625,"timestamp":"2026-10-05T09:03:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED bad password"},
+    {"event_id":4625,"timestamp":"2026-10-05T09:04:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED bad password"},
+    {"event_id":4625,"timestamp":"2026-10-05T09:05:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED bad password"},
+    {"event_id":4625,"timestamp":"2026-10-05T09:06:00Z","username":"lab-user1","source":"192.168.56.20","logon_type":3,"computer":"LAB-CLIENT","message":"SIMULATED bad password"},
+    {"event_id":4740,"timestamp":"2026-10-05T09:07:00Z","username":"lab-user1","source":"LAB-CLIENT","computer":"LAB-DC","message":"SIMULATED account lockout"},
+    {"event_id":4776,"timestamp":"2026-10-05T09:08:00Z","username":"lab-user2","source":"LAB-CLIENT","computer":"LAB-DC","message":"SIMULATED NTLM validation failure"}
+  ]
+}
