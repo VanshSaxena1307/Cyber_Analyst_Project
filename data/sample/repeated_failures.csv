@@ -1,0 +1,7 @@
+dataset_label,timestamp,event_id,username,source,logon_type,computer,message,record_id
+SIMULATED - repeated failures,2026-10-06T09:00:00Z,4624,lab-taylor,192.168.56.24,2,LAB-CLIENT,Simulated successful login before failures,2001
+SIMULATED - repeated failures,2026-10-06T09:01:00Z,4625,lab-taylor,192.168.56.24,3,LAB-DC,Simulated failed login attempt,2002
+SIMULATED - repeated failures,2026-10-06T09:02:00Z,4625,lab-taylor,192.168.56.24,3,LAB-DC,Simulated failed login attempt,2003
+SIMULATED - repeated failures,2026-10-06T09:03:00Z,4625,lab-taylor,192.168.56.24,3,LAB-DC,Simulated failed login attempt,2004
+SIMULATED - repeated failures,2026-10-06T09:04:00Z,4625,lab-taylor,192.168.56.24,3,LAB-DC,Simulated failed login attempt,2005
+SIMULATED - repeated failures,2026-10-06T09:05:00Z,4625,lab-taylor,192.168.56.24,3,LAB-DC,Simulated failed login attempt,2006

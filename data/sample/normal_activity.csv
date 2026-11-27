@@ -1,0 +1,6 @@
+dataset_label,timestamp,event_id,username,source,logon_type,computer,message,record_id
+SIMULATED - normal activity,2026-10-06T08:00:00Z,4624,lab-alex,192.168.56.21,2,LAB-CLIENT,Simulated successful interactive logon,1001
+SIMULATED - normal activity,2026-10-06T08:10:00Z,4624,lab-sam,192.168.56.22,2,LAB-CLIENT,Simulated successful interactive logon,1002
+SIMULATED - normal activity,2026-10-06T08:20:00Z,4624,lab-alex,192.168.56.21,3,LAB-DC,Simulated successful network logon,1003
+SIMULATED - normal activity,2026-10-06T08:30:00Z,4624,lab-jordan,192.168.56.23,2,LAB-CLIENT,Simulated successful interactive logon,1004
+SIMULATED - normal activity,2026-10-06T08:31:00Z,4625,lab-jordan,192.168.56.23,2,LAB-CLIENT,Simulated single mistyped password,1005

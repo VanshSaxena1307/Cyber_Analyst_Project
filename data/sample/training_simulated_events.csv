@@ -1,0 +1,9 @@
+dataset_label,timestamp,event_id,username,source,logon_type,computer,message,record_id
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:00:00+00:00,4624,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED successful network logon,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:02:00+00:00,4625,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED bad password,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:03:00+00:00,4625,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED bad password,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:04:00+00:00,4625,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED bad password,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:05:00+00:00,4625,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED bad password,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:06:00+00:00,4625,lab-user1,192.168.56.20,3,LAB-CLIENT,SIMULATED bad password,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:07:00+00:00,4740,lab-user1,LAB-CLIENT,,LAB-DC,SIMULATED account lockout,
+SIMULATED TRAINING DATA — not collected from Windows,2026-10-05T09:08:00+00:00,4776,lab-user2,LAB-CLIENT,,LAB-DC,SIMULATED NTLM validation failure,

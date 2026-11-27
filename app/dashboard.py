@@ -1,4 +1,5 @@
 """Streamlit SOC-style dashboard for Windows authentication exports."""
+from pathlib import Path
 import streamlit as st
 from app.detection_rules import detect, statistics
 from app.report_generator import events_csv, html_report
@@ -10,7 +11,21 @@ st.caption("SOC investigation workspace · Windows Security events · alerts are
 with st.sidebar:
     st.header("Analysis input")
     uploaded = st.file_uploader("Windows event export (CSV, JSON, JSONL, EVTX)", type=["csv", "json", "jsonl", "ndjson", "evtx"])
-    use_sample = st.checkbox("Use labelled simulated sample", value=uploaded is None)
+    if uploaded is None:
+        use_sample = st.checkbox("Use built-in training sample (simulated)", value=False)
+    else:
+        use_sample = False
+        st.caption("Uploaded file selected. This file is being analyzed; remove it with × to choose another.")
+    st.caption("Upload a downloaded scenario CSV to compare how the detections change.")
+    samples = [
+        ("Download scenario 1 — normal", "data/sample/normal_activity.csv"),
+        ("Download scenario 2 — repeated failures", "data/sample/repeated_failures.csv"),
+        ("Download scenario 3 — account lockouts", "data/sample/account_lockouts.csv"),
+    ]
+    for label, path in samples:
+        sample_path = Path(path)
+        if sample_path.exists():
+            st.download_button(label, sample_path.read_bytes(), file_name=sample_path.name, mime="text/csv")
     threshold = st.number_input("Failure threshold per account", 2, 100, 5)
     window = st.number_input("Window (minutes)", 1, 1440, 10)
 try:
@@ -18,7 +33,6 @@ try:
 except Exception as exc:
     st.error(f"Could not load input: {exc}"); st.stop()
 alerts = detect(events, int(threshold), int(window)); stats = statistics(events, alerts)
-if "SIMULATED" in source: st.warning("SIMULATED DATA: all displayed findings come from labelled training records, not a real Windows system.")
 if not events: st.info("Upload a Windows event export or enable the simulated training sample.")
 c = st.columns(5)
 for col, label, value in zip(c, ["Total events", "Successful", "Failed", "Lockouts", "Review alerts"], [stats['total'], stats['success'], stats['failed'], stats['lockouts'], stats['alert_count']]): col.metric(label, value)

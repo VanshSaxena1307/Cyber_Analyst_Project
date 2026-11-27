@@ -16,7 +16,7 @@ python -m pytest
 streamlit run app/dashboard.py
 ```
 
-Upload an exported Windows Security CSV/JSON/JSONL/EVTX from the sidebar, or use the clearly labelled sample file. Configure the repeated-failure threshold and window in the sidebar. Use **Export report** to download HTML and normalized CSV. To analyze without the dashboard:
+Upload an exported Windows Security CSV/JSON/JSONL/EVTX from the sidebar. For upload practice, download one of the three scenario CSVs offered there (normal activity, repeated failures, or account lockouts). These are simulated training data. Configure the repeated-failure threshold and window in the sidebar. Use the download buttons to export the report and normalized CSV. To analyze without the dashboard:
 
 ```powershell
 python -m app.analyzer data/sample/auth_events.json --out reports
@@ -24,7 +24,7 @@ python -m app.analyzer data/sample/auth_events.json --out reports
 
 ## Windows lab
 
-Read [the installation guide](docs/Installation_Guide.md) and [the lab architecture](docs/Architecture.md) first. The scripts inspect and configure a small, isolated VirtualBox lab where possible. Run configuration scripts in elevated PowerShell only after reviewing the safety notes. They do not change VM disks or attempt to configure a domain controller automatically. The current environment could not read the Security log or enumerate registered VMs due to access denial; actual VM validation remains a manual requirement.
+Read [the installation guide](docs/Installation_Guide.md) and [the lab architecture](docs/Architecture.md) first. The scripts inspect and support a small, isolated VirtualBox lab. Inspection found `SRV1` (Windows Server 2022) and a Windows 10 client on the internal network `LabNet`; the server is `Server1` at `192.168.10.10`. AD DS and DNS are not installed yet. No guest disks, snapshots, or network settings have been changed. See [project status](PROJECT_STATUS.md) for remaining lab work.
 
 ## Documentation
 

@@ -6,7 +6,7 @@
 
 ## Abstract
 
-This project implements a small SOC investigation workflow for Windows authentication telemetry. It accepts exported Security events, normalizes relevant event IDs, detects repeated authentication failures and account lockouts using configurable rules, and presents counts, timelines, alerts, and downloadable reports. The bundled dataset is explicitly simulated for reproducible development and is not evidence from a Windows VM. The current build environment denied access to the VirtualBox API and the host Security log, so lab integration remains to be validated by the student.
+This project implements a small SOC investigation workflow for Windows authentication telemetry. It accepts exported Security events, normalizes relevant event IDs, detects repeated authentication failures and account lockouts using configurable rules, and presents counts, timelines, alerts, and downloadable reports. The bundled datasets are explicitly simulated for reproducible development and are not evidence from a Windows VM. Inspection confirmed the existing isolated VirtualBox guests and Windows Security records in SRV1; AD DS is not installed, and no actual log export has yet been analyzed. See [project status](../PROJECT_STATUS.md) for the exact validation boundary.
 
 ## 1. Introduction
 
@@ -49,7 +49,7 @@ Windows Server/Client Security logs are exported as CSV with original XML or sav
 
 ## 8. Virtual lab setup
 
-The intended topology is an isolated VirtualBox Internal Network connecting the existing server and client. For a domain scenario, the server provides AD DS and DNS, and the client uses the server for DNS and joins the lab domain. Exact guest state and edition were unavailable to inspect: VBoxManage returned `E_ACCESSDENIED`. No VM disks or settings were modified. Follow the manual checklist in [Installation Guide](Installation_Guide.md).
+The observed topology is an isolated VirtualBox Internal Network named `LabNet`, connecting existing `SRV1` (Windows Server 2022 Standard Evaluation) and `client` (Windows 10 64-bit). Both guests have 4 GB RAM and 2 CPUs; SRV1 has a current Snapshot 1. SRV1 boots as `Server1` with guest IP `192.168.10.10`. The Server Manager roles view showed AD DS and DNS unchecked. Both VMs were powered on for inspection; their disks, snapshot, and network settings were not changed. The client reached the Windows screen but awaits a manual sign-in. Installation and promotion remain pending; see [Installation Guide](Installation_Guide.md).
 
 ## 9. Implementation
 
@@ -65,15 +65,15 @@ The detector is intentionally simple; benign mistyped passwords, stale services,
 
 ## 10. Testing and results
 
-Automated unit tests are included for event parsing, event ID filtering, missing fields, UTC timestamp conversion, threshold/window behavior, lockout detection, statistics, and report output. Test execution status is recorded in `PROJECT_STATUS.md`; tests require pytest installation. Only synthetic labelled data is available in this environment. Actual VM validation was not possible: VirtualBox COM access was denied and host Security log access was unauthorized. No actual Windows event finding is asserted.
+Automated unit tests are included for event parsing, event ID filtering, missing fields, UTC timestamp conversion, threshold/window behavior, lockout detection, statistics, and report output. The latest recorded run passed all 11 tests. The dashboard upload workflow has also been exercised by the user with the supplied scenario CSVs. Actual VM validation is still incomplete: the inspected Security records have not been exported or analyzed, and no actual Windows event finding is asserted.
 
 ## 11. Screenshots and evidence
 
-No screenshots are included because no authorized guest UI was available; fabricated evidence was excluded. The exact requested capture list and instructions are in [Screenshot Evidence](Screenshot_Evidence.md). Capture real host/VM states after completing manual setup.
+One real screenshot, `screenshots/02_server_manager_actual.jpg`, shows the running SRV1 Server Manager screen. It is not evidence of AD DS or authentication-event detection. Other VM and dashboard evidence is still pending. The exact capture list and instructions are in [Screenshot Evidence](Screenshot_Evidence.md).
 
 ## 12. Limitations
 
-Audit policy and event versions affect fields; source address can be missing. The sample is simulated. VM configuration and actual log collection remain unvalidated. Rule thresholds need adaptation to local usage. HTML is a summary, not a full forensic chain of custody. Protect exported authentication telemetry.
+Audit policy and event versions affect fields; source address can be missing. The sample is simulated. AD DS is not installed yet, actual authentication events are not exported, and the Windows client has not been signed in or joined to a domain. Rule thresholds need adaptation to local usage. HTML is a summary, not a full forensic chain of custody. Protect exported authentication telemetry.
 
 ## 13. Future scope
 
@@ -81,7 +81,7 @@ Add password-spray correlation, service-account baselining, richer event-specifi
 
 ## 14. Conclusion
 
-The local application provides a working foundation for transparent authentication-event triage and reporting. The next required project milestone is safe integration with the existing VMs, capture of actual Windows exports, and screenshot evidence. Until then, only the software behavior over labelled simulated data can be evaluated.
+The local application provides a working foundation for transparent authentication-event triage and reporting, and the user has verified that the scenario CSVs can be uploaded. The remaining project milestone is lab integration, capture and analysis of actual Windows exports, and corresponding screenshot evidence. Until then, the demonstrated detection results come from labelled simulated data.
 
 ## 15. References
 

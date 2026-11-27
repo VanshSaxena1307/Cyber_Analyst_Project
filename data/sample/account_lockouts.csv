@@ -1,0 +1,7 @@
+dataset_label,timestamp,event_id,username,source,logon_type,computer,message,record_id
+SIMULATED - account lockouts,2026-10-06T10:00:00Z,4625,lab-casey,192.168.56.25,3,LAB-DC,Simulated failed login attempt,3001
+SIMULATED - account lockouts,2026-10-06T10:01:00Z,4625,lab-casey,192.168.56.25,3,LAB-DC,Simulated failed login attempt,3002
+SIMULATED - account lockouts,2026-10-06T10:02:00Z,4740,lab-casey,LAB-CLIENT,,LAB-DC,Simulated account lockout event,3003
+SIMULATED - account lockouts,2026-10-06T10:10:00Z,4625,lab-lee,192.168.56.26,3,LAB-DC,Simulated failed login attempt,3004
+SIMULATED - account lockouts,2026-10-06T10:11:00Z,4625,lab-lee,192.168.56.26,3,LAB-DC,Simulated failed login attempt,3005
+SIMULATED - account lockouts,2026-10-06T10:12:00Z,4740,lab-lee,LAB-CLIENT,,LAB-DC,Simulated account lockout event,3006

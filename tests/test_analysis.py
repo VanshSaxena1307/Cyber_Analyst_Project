@@ -17,6 +17,21 @@ def test_dashboard_sample_data_loader():
     assert len(events) == 8 and "SIMULATED" in source
     assert load_dashboard_data() == ([], "No data selected")
 
+def test_upload_ready_csv_sample():
+    csv_sample = Path(__file__).parents[1] / "data/sample/training_simulated_events.csv"
+    events = load_events(csv_sample)
+    assert len(events) == 8
+    assert all("SIMULATED" in e["message"] for e in events)
+
+def test_comparison_scenarios_produce_different_findings():
+    root = Path(__file__).parents[1] / "data/sample"
+    normal = load_events(root / "normal_activity.csv")
+    failures = load_events(root / "repeated_failures.csv")
+    lockouts = load_events(root / "account_lockouts.csv")
+    assert len(normal) == 5 and detect(normal) == []
+    assert [a["rule"] for a in detect(failures)] == ["Repeated authentication failures"]
+    assert [a["rule"] for a in detect(lockouts)] == ["Account lockout", "Account lockout"]
+
 def test_event_parsing_missing_fields_and_ids():
     row = normalize_event({"EventID": "4625", "TimeCreated": "2026-10-05T09:00:00Z", "TargetUserName": "alice"})
     assert row["username"] == "alice" and row["source"] == "Unknown" and row["logon_type"] is None
