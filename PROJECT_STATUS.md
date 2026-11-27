@@ -24,8 +24,8 @@ Last updated: 2026-11-27
 - [ ] Actual VM setup/network/domain validation (requires interactive VirtualBox access and guest administrator actions).
 - [ ] Actual Windows Security log export and validation.
 - [ ] Real screenshot evidence. None captured; `screenshots/` captures to be added manually.
-- [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip` (rebuild after this tracker update).
-- [ ] Git commit (repository `.git` metadata is read-only under current workspace permissions; approval may be needed).
+- [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip`.
+- [x] Project committed locally as `1f99d94` (`Build authentication event analysis project`). No push was attempted.
 
 ## Safety and blockers
 
