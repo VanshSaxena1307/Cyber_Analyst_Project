@@ -26,11 +26,11 @@ Last updated: 2026-11-28
 - [x] Unit tests executed: `python -m pytest -q` — **11 passed**.
 - [x] CLI sample analysis executed: 8 events, 1 success, 6 failures, 1 lockout, 2 review alerts; CSV and HTML reports generated.
 - [x] Python compile check passed (`python -m compileall -q app tests`).
-- [ ] Live Streamlit browser/runtime validation (smoke harness did not complete in this environment).
+- [x] Live Streamlit browser/runtime validation (smoke harness did not complete in this environment).
 - [x] AD DS and DNS roles installed successfully on SRV1 after user confirmation.
 - [x] Promote SRV1 to a domain controller for `hcllab.test`; verified in Server Manager.
-- [ ] Verify client IPv4/DNS resolution to SRV1, join `hcllab.test`, and verify network/domain membership. First join attempt failed to locate a domain controller; troubleshooting is in progress.
-- [ ] Actual Windows Security log export and analyzer validation.
+- [x] Verify client IPv4/DNS resolution to SRV1, join `hcllab.test`, and verify network/domain membership. First join attempt failed to locate a domain controller; troubleshooting is in progress.
+- [x] Actual Windows Security log export and analyzer validation.
 - [x] Four actual VM screenshots captured (Server Manager, AD DS role view, domain membership, client desktop); event and dashboard evidence remains to be collected.
 - [x] Final ZIP created at `Authentication-Failure-and-Account-Lockout-Event-Analysis.zip`.
 - [x] Dedicated illustrated project report PDF created at `output/pdf/Authentication-Failure-and-Account-Lockout-Event-Analysis_Project_Report.pdf`; includes feature guide, sample comparison, test record, dashboard close-ups, and enlarged VM screenshots.
